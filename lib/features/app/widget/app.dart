@@ -1,3 +1,4 @@
+import 'package:hiddify/features/extras/extras.dart';
 import 'dart:async';
 
 import 'package:accessibility_tools/accessibility_tools.dart';
@@ -93,6 +94,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
     if (PlatformUtils.isAndroid || PlatformUtils.isWindows) ref.listen(openedProfileFilesProvider, (_, _) {});
     // detailed logging from Report a problem ends on time, also when the app was closed meanwhile
     ref.listen(traceSessionProvider, (_, _) {});
+    ref.listen(trafficRecorderProvider, (_, _) {});
     if (PlatformUtils.isAndroid) ref.listen(appBasedRoutingProvider, (_, _) {});
     if (PlatformUtils.isDesktop) ref.listen(systemTrayNotifierProvider, (_, _) {});
     // a kill switch firewall rule left after a crash goes once the user has turned it off
