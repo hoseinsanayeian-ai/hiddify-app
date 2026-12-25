@@ -1,3 +1,4 @@
+import 'package:hiddify/features/extras/extras.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
@@ -184,6 +185,11 @@ class SettingsPage extends HookConsumerWidget {
             title: t.pages.settings.tlsTricks.title,
             icon: Icons.content_cut_rounded,
             namedLocation: context.namedLocation('tlsTricks'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.extension_rounded),
+            title: const Text('امکانات بیشتر'),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ExtrasPage())),
           ),
           SettingsSection(
             title: t.pages.settings.advanced.title,
